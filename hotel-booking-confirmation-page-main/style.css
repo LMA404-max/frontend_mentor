@@ -1,0 +1,56 @@
+/* use a more intuitive box sizing model*/
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/*remove default margin and padding*/
+* {
+    margin: 0;
+    padding: 0;
+}
+
+/*enable smooth scrolling and prevent font size inflation on mobile*/
+html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+    scroll-behavior: smooth;
+}
+
+/*set core body defaults*/
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/*make media elements responsive by default*/
+img, picture, video, canvas, svg {
+    display: block;
+    max-width: 100%
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/* 9. Remove default list styles only on lists with a role attribute (preserves accessibility) */
+ul[role='list'], ol[role='list'] {
+  list-style: none;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
+}
+
