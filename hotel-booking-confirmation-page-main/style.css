@@ -492,6 +492,10 @@ main {
   padding: 10px 0px;
 }
 
+.hover_instructions p {
+  display: none;
+}
+
 .arrival,
 .wifi,
 .breakfast {
@@ -713,6 +717,9 @@ main {
   font-family: "Fraunces", sans-serif;
 }
 
+.pan_image {
+  display: none;
+}
 /*work on media quieries to optimize this for desktops and tablets*/
 @media (min-width: 960px) {
   #menu_icon {
@@ -801,7 +808,9 @@ main {
     height: auto;
     margin: 0 !important;
     position: relative;
-    z-index: 2;
+    z-index: 3;
+    cursor: pointer;
+    transition: transform 0.4s ease;
   }
 
   .receipt_card {
@@ -814,7 +823,7 @@ main {
     transform: translateX(10px) rotate(-4deg);
     margin: -5px 0 0 10px;
     position: relative;
-    z-index: 1;
+    z-index: 2;
     background-color: hsl(0, 0%, 100%);
     width: 50%;
     height: auto;
@@ -822,17 +831,73 @@ main {
       0 20px 40px -20px rgba(120, 70, 30, 0.25),
       0 2px 6px rgba(120, 70, 30, 0.06);
     flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+  }
+
+  .pan_image {
+    position: absolute;
+
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-60%) scale(0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    opacity: 0;
+    transition: all 0.4s ease;
   }
 
   .booking-cards {
+    position: relative;
     display: flex;
     flex-direction: row-reverse;
     align-content: flex-start;
+    justify-content: center;
     margin-top: 10px;
-    margin-left: 40px !important;
-    width: 80%;
+    margin-left: 120px !important;
+    width: 70%;
+    min-height: 320px;
     padding-bottom: 20px;
     margin-bottom: 30px;
+  }
+
+  .booking-cards:hover .welcome_card {
+    transform: translateX(160px) rotate(-6deg);
+  }
+
+  .booking-cards:hover .receipt_card {
+    transform: translateX(-160px) rotate(6deg);
+  }
+
+  .booking-cards:hover .pan_image {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-60%) scale(1);
+  }
+
+  .hover_instructions p {
+    font-family: "DM Mono", sans-serif;
+    font-size: 14px;
+    color: hsl(0, 1%, 38%);
+  }
+
+  .hover_instructions p {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    row-gap: 5px;
+  }
+
+  /*for the sparkle svgs*/
+  .hover_instructions p::before,
+  .hover_instructions p::after {
+    content: "";
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    background: url("assets/images/icon-sparkle.svg") no-repeat center / contain;
   }
 
   .guest_info_cards {
