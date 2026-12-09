@@ -1,56 +1,1003 @@
 /* use a more intuitive box sizing model*/
-*, *::before, *::after {
-    box-sizing: border-box;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 /*remove default margin and padding*/
 * {
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  padding: 0;
 }
 
 /*enable smooth scrolling and prevent font size inflation on mobile*/
 html {
-    -moz-text-size-adjust: none;
-    -webkit-text-size-adjust: none;
-    text-size-adjust: none;
-    scroll-behavior: smooth;
+  -moz-text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  text-size-adjust: none;
+  scroll-behavior: smooth;
 }
 
 /*set core body defaults*/
 body {
-    min-height: 100vh;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
 }
 
-/*make media elements responsive by default*/
-img, picture, video, canvas, svg {
-    display: block;
-    max-width: 100%
-}
-
-p, h1, h2, h3, h4, h5, h6 {
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   overflow-wrap: break-word;
 }
 
 p {
   text-wrap: pretty;
 }
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   text-wrap: balance;
 }
 
 /* 9. Remove default list styles only on lists with a role attribute (preserves accessibility) */
-ul[role='list'], ol[role='list'] {
+ul[role="list"],
+ol[role="list"] {
   list-style: none;
 }
 
-.material-symbols-outlined {
-  font-variation-settings:
-  'FILL' 0,
-  'wght' 400,
-  'GRAD' 0,
-  'opsz' 24
+body {
+  min-height: 100dvh;
+  max-width: 100%;
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  background-color: hsl(0, 60%, 97%);
 }
 
+.dm-mono-regular {
+  font-family: "DM Mono", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.dm-mono-medium {
+  font-family: "DM Mono", monospace;
+  font-weight: 500;
+  font-style: normal;
+}
+
+.dm-sans {
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.fraunces {
+  font-family: "Fraunces", serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+  font-variation-settings:
+    "SOFT" 0,
+    "WONK" 0;
+}
+
+.header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin: 10px;
+  padding: 5px;
+}
+
+#menu_icon {
+  border: 1px solid hsl(0, 0%, 83%);
+  border-radius: 5px;
+  padding: 5px;
+}
+
+#close-menu-icon {
+  border: 1px solid lightgrey;
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.nav-menuIcon {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.nav-menuIcon {
+  border-bottom: 1px solid hsl(0, 3%, 85%);
+  margin: 10px 0;
+}
+
+nav a {
+  display: block;
+  text-decoration: none;
+  font-family: "DM Sans", sans-serif;
+  color: black;
+  margin: 10px;
+}
+
+.menu-container {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background-color: hsl(0, 60%, 97%);
+  z-index: 100;
+  padding: 10px;
+}
+
+.menu-wrapper:hover .menu-container {
+  display: block;
+}
+
+.item {
+  display: flex;
+  justify-content: left;
+  gap: 5px;
+}
+
+nav .item:hover {
+  background-color: hsl(0, 0%, 100%);
+  border-radius: 8px;
+  margin: 3px;
+  padding: 5px;
+  cursor: pointer;
+}
+
+nav .item:active {
+  border: 2px solid hsl(15, 74%, 41%);
+}
+
+.num-style {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+
+.menu-container .num {
+  margin-left: auto;
+  margin-top: 5px;
+  padding: 5px;
+  border-radius: 50%;
+  background-color: hsl(15, 74%, 41%);
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  color: hsl(0, 0%, 100%);
+
+  /*center the number inside*/
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-border {
+  border-top: 1px solid hsl(0, 5%, 76%);
+  width: 100%;
+  margin: 10px 0;
+}
+
+.weather-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background-color: hsl(44, 84%, 75%);
+  padding: 1rem;
+  margin-top: auto;
+  width: 100%;
+}
+
+.half-sun {
+  position: absolute;
+  right: -8%;
+  top: -10%;
+  transform: translateY(-50%);
+  height: auto;
+  pointer-events: none;
+  width: 40%;
+}
+
+.weather-card-wrapper {
+  position: fixed;
+  bottom: 1rem;
+  left: 1rem;
+  right: 1rem;
+}
+
+.footnotes {
+  border-top: 1px dashed hsl(0, 2%, 78%);
+  margin-top: 10px;
+  margin-bottom: 10px;
+  padding-top: 10px;
+  font-family: "DM Mono", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: hsl(0, 0%, 48%);
+}
+
+.weather {
+  font-family: "DM Mono", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: hsl(0, 0%, 21%);
+}
+
+.weather-temp {
+  font-family: "Fraunces", sans-serif;
+  font-size: 2em;
+  font-weight: 400;
+}
+
+main {
+  padding: 10px;
+}
+
+.top-text {
+  font-family: "DM Mono", sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: hsl(0, 0%, 33%);
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+#h1-first {
+  font-family: "Fraunces", sans-serif;
+  color: hsl(0, 0%, 17%);
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+#h1-second {
+  font-family: "Fraunces", sans-serif;
+  font-style: italic;
+  color: hsl(15, 74%, 41%);
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+.print_receipt {
+  border: 1px solid hsl(0, 2%, 78%);
+  padding: 5px 25px;
+  border-radius: 15px;
+  background-color: hsl(49, 30%, 89%);
+  font-family: "DM Sans", sans-serif;
+  font-weight: bold;
+  color: rgb(32, 32, 32);
+}
+
+.print_receipt:hover {
+  background-color: hsl(0, 0%, 13%);
+  color: hsl(0, 0%, 100%);
+  cursor: pointer;
+}
+
+.add_to_cal {
+  border: 1px solid hsl(0, 2%, 78%);
+  padding: 5px 25px;
+  border-radius: 15px;
+  background-color: hsl(49, 30%, 89%);
+  font-family: "DM Sans", sans-serif;
+  font-weight: bold;
+  color: rgb(32, 32, 32);
+  margin-right: 20px;
+}
+
+.add_to_cal:hover {
+  background-color: hsl(0, 0%, 13%);
+  color: hsl(0, 0%, 100%);
+  cursor: pointer;
+}
+
+.top-buttons {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 30px;
+}
+
+.welcome_card {
+  background:
+    radial-gradient(circle at 85% 10%, hsl(22, 72%, 56%), transparent 45%),
+    linear-gradient(
+      160deg,
+      hsl(18, 62%, 47%) 0%,
+      hsl(15, 74%, 41%) 55%,
+      hsl(15, 69%, 37%) 100%
+    );
+  border-radius: 24px;
+  padding: 28px;
+  transform: rotate(2deg);
+  box-shadow: 10 20px 20px -10px hsl(22, 64%, 71%);
+  width: 90%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.welcome_card > img {
+  width: 20%;
+  position: absolute;
+  right: 24px;
+  top: 28px;
+  height: auto;
+  pointer-events: none;
+}
+
+.welcome_card .one {
+  border-top: 1px dashed hsl(22, 72%, 56%);
+  margin-bottom: 30px;
+  padding: 5px 0;
+  font-family: "DM Mono", sans-serif;
+  font-size: 12px;
+  color: hsl(41, 100%, 93%);
+}
+
+.welcome_card .two {
+  font-family: "Fraunces", sans-serif;
+  font-style: italic;
+  color: hsl(42, 83%, 58%);
+}
+
+.welcome_card .three {
+  font-family: "Fraunces", sans-serif;
+  font-style: italic;
+  font-size: 2rem;
+  color: hsl(45, 89%, 76%);
+}
+
+.welcome_card .four {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  color: hsl(42, 72%, 79%);
+  margin-top: 15px;
+}
+
+.welcome_card .five {
+  margin-top: 50px;
+  font-family: "DM Mono", sans-serif;
+  color: hsl(42, 72%, 81%);
+  font-size: 12px;
+}
+
+.welcome_card h3 {
+  color: hsl(42, 69%, 74%);
+}
+
+.receipt_card {
+  background:
+    radial-gradient(circle at 85% 10%, hsl(23, 59%, 84%), transparent 65%),
+    linear-gradient(180deg, hsl(0, 0%, 100%) 0%, hsl(49, 66%, 84%) 100%);
+  border: 1px solid hsl(49, 66%, 84%);
+  border-radius: 24px;
+  padding: 28px;
+  transform: rotate(-2deg);
+  margin: -5px 10px 0;
+  position: relative;
+  z-index: 1;
+  background-color: hsl(0, 0%, 100%);
+  width: 90%;
+  box-shadow:
+    0 20px 40px -20px rgba(120, 70, 30, 0.25),
+    0 2px 6px rgba(120, 70, 30, 0.06);
+}
+
+.receipt_card .one {
+  font-family: "DM Mono", sans-serif;
+  font-size: 14px;
+  color: hsl(40, 2%, 26%);
+}
+
+.receipt_card h4 {
+  font-family: "Fraunces", sans-serif;
+  font-weight: 500;
+  font-size: 18px;
+}
+
+.receipt_card .two {
+  font-family: "DM Mono", sans-serif;
+  font-size: 14px;
+  color: hsl(30, 2%, 33%);
+}
+
+.receipt_card .parent_box {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed hsl(0, 1%, 70%);
+  padding-bottom: 10px;
+}
+
+.receipt_card .three {
+  font-family: "Fraunces", sans-serif;
+  font-size: 35px;
+  font-weight: 600px;
+}
+
+.receipt_card .four {
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.receipt_card .parent_box2 {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 0px;
+  border-bottom: 1px dashed hsl(0, 1%, 70%);
+}
+
+.parent_box2 > .child_box1 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.parent_box2 > .child_box2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.receipt_card .price1 {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0px 0px 0px;
+}
+
+.receipt_card .price2 {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0px 0px 0px;
+}
+
+.receipt_card .price3 {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0px 20px 0px;
+  border-bottom: 1px solid hsl(0, 0%, 0%);
+}
+
+.receipt_card .price4 {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0px;
+}
+
+.receipt_card .barcode_sec {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0px;
+}
+
+.arrival,
+.wifi,
+.breakfast {
+  flex: 1;
+  width: auto;
+  height: auto;
+  margin: 20px 10px;
+  padding: 20px;
+  border: 1px solid hsl(0, 11%, 93%);
+  background-color: hsl(0, 0%, 100%);
+  border-radius: 15px;
+}
+
+.arrival .keys {
+  border: 1px solid hsl(15, 69%, 37%);
+  background-color: hsl(15, 69%, 37%);
+  padding: 10px;
+  border-radius: 10px;
+  width: 30%;
+  flex-shrink: 0;
+  margin-right: 5px;
+}
+
+.arrival .keys {
+  display: grid;
+  place-items: center;
+}
+
+.arrival h4 {
+  font-family: "DM Mono", sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: hsl(15, 69%, 37%);
+}
+
+.arrival #row1 {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 20px;
+}
+
+.arrival #row1 > #sub_row1 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.arrival h3 {
+  font-family: "Fraunces", sans-serif;
+  font-weight: 400;
+  font-size: 25px;
+}
+
+.arrival .one {
+  font-family: "DM Mono", sans-serif;
+  font-size: 14px;
+  color: hsl(0, 1%, 31%);
+  padding-bottom: 10px;
+}
+
+.arrival .two {
+  font-family: "DM Sans", sans-serif;
+  color: hsl(0, 1%, 23%);
+}
+
+.wifi .wifi_logo {
+  border: 1px solid hsl(230, 49%, 56%);
+  background-color: hsl(230, 49%, 56%);
+  padding: 10px;
+  border-radius: 10px;
+  width: 45%;
+  flex-shrink: 0;
+  margin-right: 5px;
+}
+
+.wifi .wifi_logo {
+  display: grid;
+  place-items: center;
+}
+
+.wifi h4 {
+  font-family: "DM Mono", sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: hsl(230, 49%, 56%);
+}
+
+.wifi #row2 {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 20px;
+}
+
+.wifi #row2 > #sub_row2 {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+}
+
+.wifi h3 {
+  font-family: "Fraunces", sans-serif;
+  font-weight: 400;
+  font-size: 25px;
+}
+
+.wifi .one {
+  font-family: "DM Mono", sans-serif;
+  font-size: 14px;
+  color: hsl(0, 1%, 30%);
+}
+
+.wifi .two {
+  font-family: "DM Mono", sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  color: rgb(82, 81, 81);
+}
+
+.wifi .row1 {
+  border: 1px solid hsl(48, 15%, 94%);
+  background-color: hsl(48, 15%, 94%);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  margin-bottom: 5px;
+}
+
+.wifi .row2 {
+  border: 1px solid hsl(48, 15%, 94%);
+  background-color: hsl(48, 15%, 94%);
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+
+.wifi .row2 > .sub_row2 {
+  display: flex;
+  flex-direction: row;
+}
+
+.wifi button {
+  border: 1px solid hsl(0, 4%, 84%);
+  background-color: hsl(30, 24%, 93%);
+  border-radius: 10px;
+  padding: 5px;
+  margin-left: 5px;
+  font-family: "DM Sans", sans-serif;
+  color: hsl(60, 1%, 37%);
+}
+
+.wifi .three {
+  font-family: "DM Sans", sans-serif;
+  font-weight: 500;
+  color: hsl(0, 2%, 20%);
+}
+
+.wifi button:hover {
+  background-color: hsl(41, 100%, 93%);
+  cursor: pointer;
+}
+
+.breakfast .breakfast_logo {
+  border: 1px solid hsl(340, 48%, 52%);
+  background-color: hsl(340, 48%, 52%);
+  padding: 10px;
+  border-radius: 10px;
+  width: 30%;
+  flex-shrink: 0;
+  margin-right: 5px;
+}
+
+.breakfast .breakfast_logo {
+  display: grid;
+  place-items: center;
+}
+
+.breakfast #row3 {
+  display: flex;
+  justify-content: space-between;
+}
+
+.breakfast #row3 > .sub_row3 {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.breakfast h4 {
+  font-family: "DM Mono", sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  color: hsl(340, 48%, 52%);
+}
+
+.breakfast h3 {
+  font-family: "Fraunces", sans-serif;
+  font-weight: 400;
+  font-size: 25px;
+}
+
+.breakfast .one {
+  font-family: "DM Sans", sans-serif;
+  color: hsl(0, 1%, 39%);
+  margin-bottom: 10px;
+  margin-top: 5px;
+  font-size: 14px;
+}
+
+.breakfast .two {
+  font-family: "DM Sans", sans-serif;
+  color: hsl(0, 1%, 27%);
+}
+
+.guest_info_cards .guest_num {
+  font-family: "Fraunces", sans-serif;
+}
+
+/*work on media quieries to optimize this for desktops and tablets*/
+@media (min-width: 960px) {
+  #menu_icon {
+    display: none;
+  }
+
+  #close-menu-icon {
+    display: none;
+  }
+
+  .menu-container {
+    display: block;
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 20%;
+    height: 100%;
+    background-color: hsl(0, 60%, 97%);
+    padding: 10px;
+    border-right: 1px solid hsl(0, 4%, 83%);
+  }
+
+  /*to free up the space occupied by the logo*/
+  .header > img {
+    display: none;
+  }
+
+  .weather-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 1rem;
+    margin-top: auto;
+    width: 17%;
+  }
+
+  .footnotes {
+    border-top: 1px dashed hsl(0, 2%, 78%);
+    width: 18%;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    padding-top: 10px;
+    font-family: "DM Mono", sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: hsl(0, 0%, 48%);
+  }
+
+  main {
+    margin-left: 22% !important;
+    margin-top: 0 !important;
+    margin-right: 0% !important;
+    padding-top: 0 !important;
+    padding-right: 0 !important;
+    max-width: none !important; /*overrides any mobile max-widths*/
+  }
+
+  .top-border {
+    border-top: none;
+    width: 79%;
+    margin: 10px 0;
+  }
+
+  .new_title_orientation {
+    display: flex;
+    justify-content: space-between;
+    align-content: center;
+    flex-wrap: nowrap;
+    row-gap: 1em;
+    margin-right: 10px !important;
+  }
+
+  .welcome_card {
+    background:
+      radial-gradient(circle at 85% 10%, hsl(22, 72%, 56%), transparent 45%),
+      linear-gradient(
+        160deg,
+        hsl(18, 62%, 47%) 0%,
+        hsl(15, 74%, 41%) 55%,
+        hsl(15, 69%, 37%) 100%
+      );
+    border-radius: 24px;
+    padding: 28px;
+    transform: rotate(4deg);
+    box-shadow: 10 20px 20px -10px hsl(22, 64%, 71%);
+    width: 50%;
+    height: auto;
+    margin: 0 !important;
+    position: relative;
+    z-index: 2;
+  }
+
+  .receipt_card {
+    background:
+      radial-gradient(circle at 85% 10%, hsl(23, 59%, 84%), transparent 45%),
+      linear-gradient(180deg, hsl(0, 0%, 100%) 0%, hsl(49, 66%, 84%) 100%);
+    border: 1px solid hsl(49, 66%, 84%);
+    border-radius: 24px;
+    padding: 28px;
+    transform: translateX(10px) rotate(-4deg);
+    margin: -5px 0 0 10px;
+    position: relative;
+    z-index: 1;
+    background-color: hsl(0, 0%, 100%);
+    width: 50%;
+    height: auto;
+    box-shadow:
+      0 20px 40px -20px rgba(120, 70, 30, 0.25),
+      0 2px 6px rgba(120, 70, 30, 0.06);
+    flex-shrink: 0;
+  }
+
+  .booking-cards {
+    display: flex;
+    flex-direction: row-reverse;
+    align-content: flex-start;
+    margin-top: 10px;
+    margin-left: 40px !important;
+    width: 80%;
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+  }
+
+  .guest_info_cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-right: 5%;
+    margin-top: 30px;
+    margin-bottom: 30px;
+  }
+
+  .arrival,
+  .wifi,
+  .breakfast {
+    flex: 1; /*gives all 3 cards the exact same width*/
+    width: auto;
+    height: auto;
+    margin: 0 !important;
+    padding: 20px;
+    border: 1px solid hsl(0, 11%, 93%);
+    background-color: hsl(0, 0%, 100%);
+    border-radius: 15px;
+  }
+
+  .arrival .keys {
+    border: 1px solid hsl(15, 69%, 37%);
+    background-color: hsl(15, 69%, 37%);
+    padding: 10px;
+    border-radius: 10px;
+    width: 40%;
+    flex-shrink: 0;
+    margin-right: 5px;
+  }
+
+  .arrival h4 {
+    font-family: "DM Mono", sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    color: hsl(15, 69%, 37%);
+  }
+
+  .arrival h3 {
+    font-family: "Fraunces", sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+  }
+
+  .arrival .two {
+    font-family: "DM Sans", sans-serif;
+    color: hsl(0, 1%, 23%);
+    font-size: 14px;
+  }
+
+  .wifi .wifi_logo {
+    border: 1px solid hsl(230, 49%, 56%);
+    background-color: hsl(230, 49%, 56%);
+    padding: 10px;
+    border-radius: 10px;
+    width: 50%;
+    flex-shrink: 0;
+    margin-right: 5px;
+  }
+
+  .wifi h4 {
+    font-family: "DM Mono", sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    color: hsl(230, 49%, 56%);
+  }
+
+  .wifi h3 {
+    font-family: "Fraunces", sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+  }
+
+  .wifi .one {
+    font-family: "DM Mono", sans-serif;
+    font-size: 14px;
+    color: hsl(0, 1%, 30%);
+  }
+
+  .wifi .two {
+    font-family: "DM Mono", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    color: rgb(82, 81, 81);
+  }
+
+  .wifi .row1 {
+    border: 1px solid hsl(48, 15%, 94%);
+    background-color: hsl(48, 15%, 94%);
+    border-radius: 10px;
+    padding: 5px;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 5px;
+    margin-bottom: 5px;
+  }
+
+  .wifi .row2 {
+    border: 1px solid hsl(48, 15%, 94%);
+    background-color: hsl(48, 15%, 94%);
+    border-radius: 10px;
+    padding: 5px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+  }
+
+  .wifi button {
+    border: 1px solid hsl(0, 4%, 84%);
+    background-color: hsl(30, 24%, 93%);
+    border-radius: 10px;
+    padding: 3px;
+    margin-left: 5px;
+    font-family: "DM Sans", sans-serif;
+    color: hsl(60, 1%, 37%);
+    font-size: 12px;
+  }
+
+  .wifi button:hover {
+    background-color: hsl(42, 74%, 82%) !important;
+    cursor: pointer !important;
+  } /*for some reason this doesn't work*/
+
+  .breakfast .breakfast_logo {
+    border: 1px solid hsl(340, 48%, 52%);
+    background-color: hsl(340, 48%, 52%);
+    padding: 10px;
+    border-radius: 10px;
+    width: 30%;
+    flex-shrink: 0;
+    margin-right: 5px;
+  }
+
+  .breakfast h4 {
+    font-family: "DM Mono", sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    color: hsl(340, 48%, 52%);
+  }
+
+  .breakfast h3 {
+    font-family: "Fraunces", sans-serif;
+    font-weight: 400;
+    font-size: 20px;
+    padding-top: 20px;
+  }
+
+  .breakfast .one {
+    font-family: "DM Sans", sans-serif;
+    color: hsl(0, 1%, 39%);
+    margin-bottom: 10px;
+    margin-top: 5px;
+    font-size: 14px;
+  }
+
+  .breakfast .two {
+    font-family: "DM Sans", sans-serif;
+    color: hsl(0, 1%, 27%);
+    font-size: 14px;
+  }
+
+  .guest_info_cards .guest_num {
+    font-family: "Fraunces", sans-serif;
+  }
+}
