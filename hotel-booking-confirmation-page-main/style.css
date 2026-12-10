@@ -163,9 +163,6 @@ nav .item:hover {
   margin: 3px;
   padding: 5px;
   cursor: pointer;
-}
-
-nav .item:active {
   border: 2px solid hsl(15, 74%, 41%);
 }
 
