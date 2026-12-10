@@ -111,6 +111,12 @@ body {
   padding: 5px;
 }
 
+#menu_open_btn,
+#menu_close_btn {
+  border: transparent;
+  background-color: transparent;
+}
+
 .nav-menuIcon {
   display: flex;
   flex-direction: row;
@@ -141,7 +147,7 @@ nav a {
   padding: 10px;
 }
 
-.menu-wrapper:hover .menu-container {
+.menu-container.open {
   display: block;
 }
 

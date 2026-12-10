@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+  <script src="script.js" defer></script>
 
   <title>Frontend Mentor | Hotel booking confirmation page</title>
 
@@ -34,8 +35,9 @@
   <div class="header">
     <img src="assets/images/logo.svg" alt="buiness logo">
     <div class="menu-wrapper">
-      
-      <img src="assets/images/icon-menu.svg" alt="menu icon" id="menu_icon">
+      <button id="menu_open_btn">
+        <img src="assets/images/icon-menu.svg" alt="menu icon" id="menu_icon">
+      </button>
       
       <!-- Guest navigation -->
 
@@ -43,7 +45,9 @@
         <ul role="list">
           <div class="nav-menuIcon">
             <li><img src="assets/images/logo.svg" alt="business logo"></li>
-            <li><img src="assets/images/icon-close.svg" alt="close menu icon" id="close-menu-icon"></li>
+            <button id="menu_close_btn">
+              <img src="assets/images/icon-close.svg" alt="close menu icon" id="close-menu-icon">
+            </button>
           </div>
           <li class="item"><img src="assets/images/icon-bed.svg" alt="bed icon"><a href="#">Your stay</a><span class="num">1</span></li>
           <li class="item"><img src="assets/images/icon-house.svg" alt="house icon"><a href="#">The house</a></li>
