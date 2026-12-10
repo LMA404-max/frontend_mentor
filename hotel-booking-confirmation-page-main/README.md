@@ -40,6 +40,7 @@ Users should be able to:
 - Flexbox
 - CSS Grid
 - Mobile-first workflow
+- Vanilla JavaScript
 
 ### What I learned
 
@@ -48,6 +49,10 @@ This is the first time I used a mobile-first approach. It was very enlightening 
 ### Continued development
 
 The menu opening and closing is still implemented using css hover and it works fine on a desktop. But on a mobile device hover doesn't work as intended and once the menu is visible, the user has no way to exit it. This should be done with JavaScript but I'm still in the learning phase, so once I'm comfortable with JS, I'll edit the code, so that the menu open and close work properly on both desktop and mobile devices.
+
+## Edit (2026.12.11)
+
+Fixed the menu open and close button issue today by adding a script file that contains a simple vanilla js code
 
 ### Useful resources
 
